@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Judge a real ballroom final, then see how the skating system turns the marks into a result.">
+<title>Judge the final</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Score your own final</a></p>
+  <section id="start">
+    <h1>Judge the final</h1>
+    <p>Six couples dance five dances. Watch ten seconds of each dance, then put the couples in order from 1st to 6th.</p>
+    <p>You sit in for judge 7 on a panel of eleven. The other ten judges' marks are the real ones from this final, and you'll see them at the end.</p>
+    <div class="bar"><button class="main" id="go" disabled>Start with the Waltz</button></div>
+    <p id="problem" role="alert" hidden></p>
+    <p class="small muted" style="margin-top:2rem">The scoring is C++ that runs in your browser. <a href="https://github.com/lilaibikesha/dance-competition-manager">See the code on GitHub</a>.</p>
+  </section>
+
+  <section id="judge" hidden>
+    <header>
+      <h1 id="dance" tabindex="-1"></h1>
+      <span class="muted" id="count"></span>
+    </header>
+    <div>
+      <div class="film"><div id="player"></div></div>
+      <div class="time"><i id="fill"></i></div>
+      <div class="bar">
+        <button class="plain" id="again">Watch again</button>
+        <button class="plain" id="more">Another 10 seconds</button>
+      </div>
+      <p class="small muted" style="margin-top:.8rem"><span id="trouble">Video not playing?</span> <a id="yt" target="_blank" rel="noopener">Watch this moment on YouTube</a>, then <a href="#" id="skip">open the scorecard</a>.</p>
+    </div>
+    <div>
+      <p id="hint" aria-live="polite" style="margin:0"></p>
+      <ol id="card"></ol>
+      <div class="bar"><button class="main" id="done" disabled></button><button class="plain" id="clear">Clear</button></div>
+    </div>
+  </section>
+
+  <section id="results" hidden></section>
+</main>
+<script src="scorer.js"></script>
+<script src="explain.js"></script>
+<script src="judge.js"></script>
+</body>
+</html>

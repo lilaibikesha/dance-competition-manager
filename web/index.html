@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Type in the judges' marks for a ballroom final and see who won, and why.">
+<title>Dance Competition Manager</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Dance Competition Manager</h1>
+  <p>Type in the judges' marks for one dance and see who won, and why. Each judge gives every couple a place: 1 is the best.</p>
+
+  <form id="form" novalidate>
+    <div class="scroll">
+      <table id="marks">
+        <thead><tr id="judges"></tr></thead>
+        <tbody id="couples"></tbody>
+      </table>
+    </div>
+    <div class="bar">
+      <button class="main" id="calculate" disabled>Calculate results</button>
+      <button class="plain" id="add" type="button">Add a couple</button>
+      <button class="plain" id="reset" type="button">Reset to the example</button>
+    </div>
+    <p id="message" role="alert" hidden></p>
+  </form>
+
+  <section id="output" tabindex="-1" aria-label="Results" hidden></section>
+
+  <section id="how">
+    <h2>How the scoring works</h2>
+    <p>This is the skating system, which is used in real ballroom finals.</p>
+    <ol>
+      <li>A couple needs a majority of the judges. With 5 judges, that is 3.</li>
+      <li>First count who has a majority of 1st places. Then count "2nd or better", then "3rd or better", and so on.</li>
+      <li>If several couples get a majority together, the bigger majority goes first. If those are equal, the marks are added up and the lower sum goes first.</li>
+      <li>If they are still equal, the next place down is counted. Couples that are equal all the way down share the place.</li>
+    </ol>
+  </section>
+
+  <h2>Judge a real final</h2>
+  <p>Watch clips from a professional final, give your own marks, and see if you change the winner. <a href="judge.html">Start judging</a></p>
+
+  <p class="small muted" style="margin-top:2.4rem">The scoring is C++ that runs in your browser. <a href="https://github.com/lilaibikesha/dance-competition-manager">See the code on GitHub</a></p>
+</main>
+<script src="scorer.js"></script>
+<script src="explain.js"></script>
+<script src="table.js"></script>
+</body>
+</html>

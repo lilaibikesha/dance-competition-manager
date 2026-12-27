@@ -1,28 +1,55 @@
-// Scoring for one final of one dance. Nothing in here prints.
+// The rules of the skating system. Nothing in here prints or reads files.
 #pragma once
 
 #include <string>
 #include <vector>
 
-// One couple and the place each judge gave them.
-// marks[0] is judge A, marks[1] is judge B, and so on.
+// One couple and the place each judge gave them in one dance.
 struct Couple {
     int number;
     std::vector<int> marks;
 };
 
-// The answer from scoreFinal().
-struct Result {
-    // Couple numbers in order: placing[0] is 1st, placing[1] is 2nd, and so on.
-    std::vector<int> placing;
-
-    // Empty if all is well. If there is a tie, this says which couples are tied.
-    std::string tieMessage;
+// One dance: its name and every couple in it.
+struct Dance {
+    std::string name;
+    std::vector<Couple> couples;
 };
+
+// Where a couple came in one dance.
+struct DancePlace {
+    int number;
+    double place;    // Couples that tie share a place. A tie for 1st and 2nd is 1.5.
+    int majorityAt;  // The step where they reached a majority: 2 means "2nd or better".
+    int decidedAt;   // The step that settled their place. Later than majorityAt if it was close.
+    bool tied;
+};
+
+// What settled a couple's place in the whole final.
+enum class DecidedBy { Total, MoreDances, AllMarks, Tie };
+
+// Where a couple came in the whole final.
+struct FinalPlace {
+    int number;
+    std::vector<double> dancePlaces;  // One place for each dance.
+    double total;                     // The dance places added up. Lowest is best.
+    double place;
+    DecidedBy decidedBy;
+};
+
+// More than half of the judges. With 11 judges it is 6.
+int majorityOf(int judgeCount);
 
 // Counts how many judges gave this couple `place` or better.
 // "Better" means a smaller number: 1st is better than 2nd.
 int countMarksAtOrBetter(const Couple& couple, int place);
 
-// Works out the final placing using the majority rule.
-Result scoreFinal(const std::vector<Couple>& couples);
+// Adds up the marks that are `place` or better.
+int sumMarksAtOrBetter(const Couple& couple, int place);
+
+// Scores one dance. The answer is in order, best couple first.
+std::vector<DancePlace> scoreDance(const std::vector<Couple>& couples);
+
+// Scores a final with one or more dances. The answer is in order, best couple first.
+// Every dance must have the same couples.
+std::vector<FinalPlace> scoreFinal(const std::vector<Dance>& dances);

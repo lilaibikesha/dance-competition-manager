@@ -1,13 +1,14 @@
 name: Build and test
 
-# Run on every push.
-on: push
+# Run on every push and every pull request.
+on: [push, pull_request]
 
-# The job only needs to read the code.
+# The jobs only need to read the code.
 permissions:
   contents: read
 
 jobs:
+  # Build the program and run the tests, with checks for memory mistakes.
   build-and-test:
     runs-on: ubuntu-latest
     steps:
@@ -15,10 +16,31 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Configure
-        run: cmake -S . -B build
+        run: cmake -S . -B build -DSANITIZE=ON
 
       - name: Build
-        run: cmake --build build
+        run: cmake --build build --parallel
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+  # Check the web version: first the files in web/, then a fresh build.
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Test the files in web/
+        run: node tests/test_web.js
+
+      - name: Install Emscripten
+        uses: emscripten-core/setup-emsdk@v16
+        with:
+          version: 7.0.4
+
+      - name: Build them again
+        run: ./build-web.sh
+
+      - name: Test the new files
+        run: node tests/test_web.js

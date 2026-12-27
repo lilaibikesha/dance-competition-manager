@@ -1,0 +1,11 @@
+# Real marks from the Holiday Dance Classic in Las Vegas, December 12, 2026.
+# Source: https://www.comp-mngr.com/holiday2026/holiday2026_ScoresheetsByPerson.htm
+title Holiday Dance Classic 2026, Professional Rising Star Ballroom final
+judges A B C D E F G H I J K
+
+dance Waltz
+103 5 5 4 5 5 3 5 5 5 4 5
+322 1 2 2 2 2 2 1 1 1 1 1
+324 4 3 5 3 4 4 4 3 3 3 3
+339 2 4 3 4 3 5 2 4 4 5 4
+346 3 1 1 1 1 1 3 2 2 2 2

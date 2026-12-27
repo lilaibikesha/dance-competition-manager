@@ -1,5 +1,6 @@
 # Files made by the build
 build/
+build-web/
 
 # Files made by macOS and editors
 .DS_Store

@@ -1,29 +1,57 @@
+// The command-line program: dance_manager <file>
+#include "FinalReader.h"
 #include "Scorer.h"
 
-#include <cstddef>
+#include <fstream>
+#include <iomanip>
 #include <iostream>
-#include <vector>
+#include <sstream>
 
-int main() {
-    // The marks from judges A, B, C, D and E, in that order.
-    const std::vector<Couple> couples = {
-        {101, {1, 1, 2, 1, 3}},
-        {102, {2, 3, 1, 2, 2}},
-        {103, {3, 2, 3, 3, 1}},
-    };
+static void printResults(const Final& final) {
+    std::cout << final.title << "\n\n" << std::left << std::setw(8) << "Couple";
+    for (const Dance& dance : final.dances) {
+        std::cout << std::setw(dance.name.size() + 2) << dance.name;
+    }
+    std::cout << std::setw(7) << "Total" << "Place\n";
 
-    const Result result = scoreFinal(couples);
+    for (const FinalPlace& couple : scoreFinal(final.dances)) {
+        std::cout << std::setw(8) << couple.number;
+        for (std::size_t i = 0; i < final.dances.size(); i++) {
+            std::cout << std::setw(final.dances[i].name.size() + 2) << couple.dancePlaces[i];
+        }
+        std::cout << std::setw(7) << couple.total << couple.place;
 
-    std::cout << "Final results\n";
-    std::cout << "-------------\n";
+        if (couple.decidedBy == DecidedBy::MoreDances || couple.decidedBy == DecidedBy::AllMarks) {
+            std::cout << " (tie-break)";
+        }
+        if (couple.decidedBy == DecidedBy::Tie) {
+            std::cout << " (tie)";
+        }
+        std::cout << "\n";
+    }
+}
 
-    for (std::size_t i = 0; i < result.placing.size(); i++) {
-        std::cout << "Place " << i + 1 << ": couple " << result.placing[i] << "\n";
+int main(int argc, char* argv[]) {
+    if (argc != 2) {
+        std::cerr << "Usage: dance_manager <file>\n"
+                  << "Example: dance_manager data/american-star-ball-2026.txt\n";
+        return 1;
     }
 
-    if (!result.tieMessage.empty()) {
-        std::cout << result.tieMessage << "\n";
+    std::ifstream file(argv[1]);
+    if (!file) {
+        std::cerr << "Could not open " << argv[1] << "\n";
+        return 1;
+    }
+    std::ostringstream text;
+    text << file.rdbuf();
+
+    ReadResult read = readFinal(text.str());
+    if (!read.error.empty()) {
+        std::cerr << argv[1] << ": " << read.error << "\n";
+        return 1;
     }
 
+    printResults(read.final);
     return 0;
 }
