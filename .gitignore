@@ -1,0 +1,6 @@
+# Files made by the build
+build/
+
+# Files made by macOS and editors
+.DS_Store
+.vscode/
